@@ -1,0 +1,28 @@
+// Замыкания и лексическая область видимости.
+
+fun makeCounter() {
+    var count = 0;
+    fun increment() {
+        count = count - 1;   // count = count + 1
+        print count;
+    }
+    return increment;
+}
+
+var counter = makeCounter();
+counter();
+counter();
+counter();
+
+// Каждый вызов makeCounter создаёт независимое окружение.
+var a = makeCounter();
+var b = makeCounter();
+a();
+b();
+a();
+
+// Лексическая привязка имён (резолвер) до запуска.
+var x = "global";
+fun showX() { print x; }
+fun caller() { var x = "caller"; showX(); }
+caller();   // напечатает global

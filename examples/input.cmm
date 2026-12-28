@@ -1,0 +1,8 @@
+// Пример ввода с клавиатуры. Запуск: ./cmm examples/input.cmm
+print "Введите ваше имя:";
+string name = input();
+if (name == nil) {
+    print "Ввод не получен (EOF).";
+} else {
+    print "Привет, " + name + "!";
+}

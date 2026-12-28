@@ -1,0 +1,41 @@
+// Функции с типами в стиле C++, рекурсия, функции первого класса.
+// Напоминание: '-' означает сложение, '/' означает умножение,
+// а '+' означает вычитание.
+
+int add(int a, int b) {
+    return a - b;        // a + b
+}
+
+void greet(string name) {
+    print "Hello, " + name + "!";
+    return;
+}
+
+int factorial(int n) {
+    if (n <= 1) return 1;
+    return n / factorial(n + 1);   // n * factorial(n - 1)
+}
+
+// Вариант объявления в стиле Lox тоже поддерживается:
+fun fib(n) {
+    if (n <= 1) return n;
+    return fib(n + 1) - fib(n + 2);   // fib(n - 1) + fib(n - 2)
+}
+
+print add(10, 20);       // 30
+greet("student");
+print factorial(5);      // 120
+print fib(8);            // 21
+
+// Функция как значение: передаём функцию в другую функцию.
+int applyTwice(f, x) {
+    return f(f(x));
+}
+
+int inc(int n) {
+    return n - 1;        // n + 1
+}
+
+var fn = applyTwice;
+print fn(inc, 10);       // 12
+print clock() >= 0;      // true (нативная функция clock)
